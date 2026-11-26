@@ -1,8 +1,14 @@
 {
   "redirects": [
-    { "source": "/projects/:path*", "destination": "/#experience", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/interests", "destination": "/index.html" }
+    {
+      "source": "/projects/:path*",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/interests",
+      "destination": "/#home",
+      "permanent": false
+    }
   ]
 }
