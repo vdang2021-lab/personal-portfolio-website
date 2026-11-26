@@ -2,24 +2,23 @@ import { motion, useReducedMotion } from 'motion/react';
 import heroImage from '../../assets/vinny-hero.jpeg';
 
 const introParagraphs = [
-  "Hey, I'm Vinny! I'm currently on the data team at Triumph Financial, where I work across payments, marketing, customer experience, and sales analytics, supporting products like LoadPay.",
-  "I use data to help teams understand what's happening and make better decisions. Before this, I worked at a marketing agency helping clients implement data solutions, and started my career in accounting at Grant Thornton.",
-  "Outside of work, I'm into fitness and health, trading, and exploring new tech and tools. Feel free to reach out!",
+  "Hey, I'm Vinny! I'm a data analyst at Triumph Financial, where I build AI-powered analytics workflows and help teams use them across payments, marketing, and sales.",
+  "My work spans business intelligence, applied machine learning, and helping analysts adopt AI in their day-to-day work. Before Triumph, I worked in marketing analytics at Marcus Thomas and started my career in audit at Grant Thornton.",
 ];
 const introWords = introParagraphs.map((paragraph) => paragraph.split(' '));
 const contactLinks = [
-  {
-    label: 'LinkedIn (/vincent-dangg)',
-    href: 'https://www.linkedin.com/in/vincent-dangg',
-    newTab: true,
-  },
-  { label: 'X (@vinnnnnyd)', href: 'https://x.com/vinnnnnyd', newTab: true },
   {
     label: 'Resume',
     href: '/vinny-dang-resume.pdf',
     newTab: true,
     download: true,
   },
+  {
+    label: 'LinkedIn (/vincent-dangg)',
+    href: 'https://www.linkedin.com/in/vincent-dangg',
+    newTab: true,
+  },
+  { label: 'X (@vinnnnnyd)', href: 'https://x.com/vinnnnnyd', newTab: true },
   { label: 'Email', href: 'mailto:vdang2021@gmail.com' },
 ];
 
@@ -47,7 +46,7 @@ export function Hero() {
                 : { duration: 0.6, delay: 0, ease: contentEase }
             }
           >
-            Data Analyst
+            Data Analyst | AI &amp; Analytics Engineering
           </motion.p>
 
           <motion.h1
@@ -124,7 +123,7 @@ export function Hero() {
                   target={link.newTab ? '_blank' : undefined}
                   rel={link.newTab ? 'noopener noreferrer' : undefined}
                   download={link.download ? 'Vinny-Dang-Resume.pdf' : undefined}
-                  className="transition-colors hover:text-foreground hover:underline underline-offset-4"
+                  className={`transition-colors hover:text-foreground hover:underline underline-offset-4 ${link.download ? 'font-semibold text-accent' : ''}`}
                 >
                   {link.label}
                 </a>

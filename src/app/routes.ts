@@ -1,24 +1,15 @@
-import { createBrowserRouter } from "react-router";
+import { createElement, Fragment } from "react";
+import { createBrowserRouter, Outlet, redirect, ScrollRestoration } from "react-router";
 import Home from "./pages/Home";
-import ProjectsPage from "./pages/ProjectsPage";
-import ProjectCaseStudyPage from "./pages/ProjectCaseStudyPage";
 import InterestsPage from "./pages/InterestsPage";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
-    Component: Home,
-  },
-  {
-    path: "/projects",
-    Component: ProjectsPage,
-  },
-  {
-    path: "/projects/:slug",
-    Component: ProjectCaseStudyPage,
-  },
-  {
-    path: "/interests",
-    Component: InterestsPage,
+    element: createElement(Fragment, null, createElement(Outlet), createElement(ScrollRestoration)),
+    children: [
+      { index: true, Component: Home },
+      { path: "interests", Component: InterestsPage },
+      { path: "projects/*", loader: () => redirect("/#experience") },
+    ],
   },
 ]);

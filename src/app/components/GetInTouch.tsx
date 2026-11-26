@@ -30,7 +30,7 @@ const contactLinks = [
 
 export function GetInTouch() {
   return (
-    <section id="get-in-touch" className="py-24 px-6 bg-secondary/20">
+    <section id="get-in-touch" className="scroll-mt-20 py-24 px-6 bg-secondary/20">
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="max-w-2xl mb-12 space-y-4"

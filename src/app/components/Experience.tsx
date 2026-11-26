@@ -1,51 +1,5 @@
-import { Circle } from 'lucide-react';
 import { motion } from 'motion/react';
-
-interface ExperienceItem {
-  period: string;
-  company: string;
-  location: string;
-  title: string;
-  responsibilities: string[];
-}
-
-const experiences: ExperienceItem[] = [
-  {
-    period: 'May 2024 - Current',
-    company: 'Triumph Financial',
-    location: 'Dallas, TX',
-    title: 'Data Analyst',
-    responsibilities: [
-      'Analyzed customer transaction behavior during the rollout of a new instant payments product and identified high-potential users, contributing to adoption growth from a few hundred to over 5,000 active users.',
-      'Built prospect prioritization reporting for sales leadership, helping teams focus outreach on customers most likely to adopt the product.',
-      'Partnered with product, sales, marketing, and customer experience teams to answer business questions and deliver analytics that support decision-making.',
-      'Developed Power BI dashboards that unified marketing and payments data into a centralized view, giving stakeholders clearer visibility into performance and customer trends.',
-      'Investigated payment and transaction lifecycle data to support reporting and maintain consistency across operational and business systems.',
-    ],
-  },
-  {
-    period: 'Jan 2023 - May 2024',
-    company: 'Marcus Thomas',
-    location: 'Cleveland, OH',
-    title: 'Data Analyst',
-    responsibilities: [
-      'Partnered directly with client stakeholders to gather reporting requirements and translate business questions into scalable dashboards and analytical solutions.',
-      'Designed and delivered interactive dashboards in Power BI and Looker Studio to track campaign performance, customer behavior, and ROI, enabling clients to optimize marketing strategy.',
-      'Served as the primary analytics point of contact for multiple client accounts, presenting insights and advising stakeholders on data structure, reporting strategy, and best practices.',
-    ],
-  },
-  {
-    period: 'Sept 2021 - Nov 2022',
-    company: 'Grant Thornton',
-    location: 'Cincinnati, OH',
-    title: 'Audit Associate',
-    responsibilities: [
-      'Analyzed financial and operational datasets to validate data accuracy, identify anomalies, and ensure integrity of reporting systems.',
-      'Evaluated internal controls and data processes, identifying control gaps and recommending improvements to reduce risk and improve data reliability.',
-      'Collaborated with client stakeholders to gather documentation, understand data flows, and support audit and reporting requirements.',
-    ],
-  },
-];
+import { experiences } from '../data/experience';
 
 export function Experience() {
   return (
@@ -98,7 +52,7 @@ export function Experience() {
                   </div>
                   
                   <ul className="space-y-2 text-muted-foreground">
-                    {exp.responsibilities.map((resp, idx) => (
+                    {exp.highlights.map((resp, idx) => (
                       <motion.li
                         key={idx}
                         className="flex gap-3"

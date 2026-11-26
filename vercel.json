@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/projects/:path*", "destination": "/#experience", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/interests", "destination": "/index.html" }
+  ]
+}

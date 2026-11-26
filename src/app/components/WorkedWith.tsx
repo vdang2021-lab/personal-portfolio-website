@@ -10,38 +10,38 @@ const companies = [
     name: 'Triumph Financial',
     logo: triumphMark,
     logoAlt: 'Triumph Financial logo',
-    note: 'Built analytics, predictive models, and experimentation frameworks to support product, go-to-market, and customer strategy',
+    note: 'Led AI enablement across the analytics team and used AI-assisted workflows to migrate 30+ Power BI reports to Snowflake at roughly triple the previous throughput.',
   },
   {
     name: 'LoadPay',
     logo: loadpayLogo,
     logoAlt: 'LoadPay logo',
-    note: 'Fintech product growth through data and performance insights',
+    note: 'Used predictive modeling and customer segmentation to support instant payments adoption, helping grow usage from a few hundred to 12,000+ active users.',
   },
   {
     name: 'Marcus Thomas',
     logo: marcusThomasMark,
     logoAlt: 'Marcus Thomas logo',
-    note: 'Delivered data solutions and analytics to drive client performance and strategic decision-making',
+    note: 'Analyzed campaign performance and customer behavior across client accounts and built dashboards to inform marketing decisions.',
   },
   {
     name: 'Grant Thornton',
     logo: grantThorntonLogoAlt,
     logoAlt: 'Grant Thornton logo',
-    note: 'Financial data, audit, and data integrity foundation',
+    note: 'Audited financial and operational data, evaluated internal controls, and worked with clients to strengthen reporting integrity.',
   },
 ];
 
 const currentFocus = [
-  'Scaling payments products through data and experimentation',
-  'Building predictive models for lead scoring and targeting',
-  'Designing experiments to improve sales conversion and GTM strategy',
-  'Turning data into actionable decisions across product and go-to-market teams',
+  'Helping build AI agents that give teams across the company faster, more reliable self-service access to data and analytics',
+  'Connecting AI workflows to tools like Snowflake and Power BI to automate reporting and improve data access',
+  'Helping analysts and leaders use AI tools in their day-to-day work',
+  'Using predictive modeling and marketing attribution to inform product and growth decisions',
 ];
 
 export function WorkedWith() {
   return (
-    <section className="py-24 px-6 bg-secondary/20">
+    <section id="experience" className="scroll-mt-20 py-24 px-6 bg-secondary/20">
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="max-w-3xl mb-12 space-y-4"
@@ -55,8 +55,8 @@ export function WorkedWith() {
             Where I&apos;ve worked and what I&apos;m focused on now.
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            I work at the intersection of data and business, helping teams understand
-            what&apos;s happening and make better decisions.
+            I build analytics tools and workflows that help teams answer questions
+            and make better decisions.
           </p>
         </motion.div>
 

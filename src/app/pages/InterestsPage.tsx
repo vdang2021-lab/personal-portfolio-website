@@ -247,7 +247,7 @@ export default function InterestsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-sm uppercase tracking-[0.24em] text-accent">Interests</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-accent">Beyond Work</p>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
               A quieter page for the things that matter outside of work.
             </h1>

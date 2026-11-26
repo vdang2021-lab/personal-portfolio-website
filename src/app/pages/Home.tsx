@@ -1,7 +1,7 @@
 import { Navigation } from '../components/Navigation';
 import { Hero } from '../components/Hero';
 import { WorkedWith } from '../components/WorkedWith';
-import { ExploreSections } from '../components/ExploreSections';
+import { BeyondWork } from '../components/BeyondWork';
 import { GetInTouch } from '../components/GetInTouch';
 import { Footer } from '../components/Footer';
 
@@ -12,7 +12,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <WorkedWith />
-        <ExploreSections />
+        <BeyondWork />
         <GetInTouch />
       </main>
       <Footer />
