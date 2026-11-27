@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Starfield from '../components/Starfield';
 import './atlas.css';
+import WorkSection from '../components/WorkSection';
 
 const chapters = ['Home', 'Work', 'Contact'];
 
@@ -51,15 +52,10 @@ export default function Home() {
         <p>Hey, I'm Vinny! I'm a data analyst at Triumph Financial, where I build AI-powered analytics workflows and help teams use them across payments, marketing, and sales.</p>
         <p>My work spans business intelligence, applied machine learning, and helping analysts adopt AI in their day-to-day work. Before Triumph, I worked in marketing analytics at Marcus Thomas and started my career in audit at Grant Thornton.</p>
       </section>
-      <section id="work" aria-labelledby="work-heading">
-        <h2 id="work-heading" className="sr-only">Work</h2>
-        <p>Currently at Triumph Financial, working across analytics, AI development, and business intelligence.</p>
-        <p>Previously at Marcus Thomas and Grant Thornton, with experience spanning marketing analytics and financial auditing.</p>
-        <a href="/vinny-dang-resume.pdf">View résumé</a>
-      </section>
+      <WorkSection/>
       <section id="contact">
         <h2>Get In Touch</h2>
-        <p>Feel free to reach out, always open to connecting.</p>
+        <p>Talk to me about anything!</p>
         <p><a href="mailto:vdang2021@gmail.com">vdang2021@gmail.com</a></p>
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/vincent-dangg">LinkedIn (/vincent-dangg)</a>

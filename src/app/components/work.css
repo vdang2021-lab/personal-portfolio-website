@@ -1,0 +1,39 @@
+.night #work { max-width: min(100%, 60rem); }
+#work > p { max-width: 46ch; margin-bottom: 0; }
+.company-phrase { white-space: nowrap; }
+.company-name {
+  font: inherit; cursor: pointer; text-decoration: underline;
+  text-decoration-color: #b6b6c48a; text-underline-offset: .23em;
+  transition: color .2s, text-decoration-color .2s;
+}
+.company-name:hover, .company-name[aria-expanded="true"] { color: #fff4dc; text-decoration-color: currentColor; }
+.work-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .34s ease; }
+.work-reveal[data-open="true"] { grid-template-rows: 1fr; }
+.work-reveal[data-open="false"] { pointer-events: none; }
+.work-clip { min-height: 0; overflow: hidden; }
+.work-content { opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .32s; padding-block: .1rem .4rem; }
+.work-reveal[data-open="true"] .work-content { opacity: 1; transform: none; }
+.night .work-content p { max-width: 57ch; margin: .15rem 0 .65rem; font-size: .95em; color: #d5d7de; }
+.brand-collection { margin: 1.15rem 0 .4rem; }
+.brand-collection figcaption { font-size: .84rem; margin-bottom: .65rem; color: #cbd0d8; }
+.brand-strip {
+  display: flex; gap: .7rem; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 .3rem;
+  overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin;
+  scrollbar-color: #9096a45c transparent;
+}
+.night .brand-strip:focus-visible { outline-offset: -2px; }
+.brand-strip li {
+  flex: 0 0 21%; height: clamp(5.4rem, 9vw, 7.7rem); display: grid; place-items: center;
+  scroll-snap-align: start; background: #f2f0e9; border-radius: 3px;
+}
+.brand-strip li[data-brand="IRWIN"], .brand-strip li[data-brand="Jeff Ruby's"] { background: #1b2530; }
+.brand-strip img { width: 78%; height: 60%; object-fit: contain; opacity: 0; transform: translateY(3px); transition: opacity .35s, transform .35s; }
+.work-reveal[data-open="true"] img { opacity: 1; transform: none; }
+@media (max-width: 650px) { .brand-strip li { flex-basis: 42%; } }
+@media (prefers-reduced-motion: reduce) {
+  .work-reveal, .work-content, .brand-strip img, .company-name { transition: none; transform: none; }
+}
+
+@media (max-height: 680px) {
+  html:has(#work [aria-expanded="true"]):has(nav a[href="#work"][aria-current]) { scroll-snap-type: y proximity; }
+}
