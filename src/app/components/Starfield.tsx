@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 
+import { createGalacticFilaments } from './galacticFilaments';
+
 const groups = [
   [[.67,.38],[.71,.34],[.74,.36],[.78,.29]],
   [[.55,.57],[.58,.52],[.61,.53],[.65,.48],[.69,.49]],
@@ -69,6 +71,7 @@ function drawMeteor(c: CanvasRenderingContext2D, meteor: ReturnType<typeof nextM
 export default function Starfield({ chapter, paused }: { chapter: number; paused: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const dust = useRef<HTMLDivElement>(null);
+  const gas = useRef<HTMLCanvasElement>(null);
   const veil = useRef<HTMLDivElement>(null);
   const scene = useRef(chapter);
   const pauseSky = useRef<(value: boolean) => void>(() => {});
@@ -78,6 +81,7 @@ export default function Starfield({ chapter, paused }: { chapter: number; paused
     const canvas = ref.current!;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const filaments = createGalacticFilaments(gas.current!);
     let frozen = false;
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const far = document.createElement('canvas');
@@ -111,9 +115,10 @@ export default function Starfield({ chapter, paused }: { chapter: number; paused
       dust.current!.style.transform = `translate3d(${dx*.56}px,${dy*.49}px,0) scale(${1.012 + .008*Math.sin(time*.016)})`;
       dust.current!.style.opacity = String(.95 + .05*Math.sin(time*.034 + progress*2));
       // A translucent filament follows the same dust lane on a slower current.
+      filaments?.draw(time);
       const current = Math.sin(time * .044 + .8) + .4 * Math.sin(time * .079);
       veil.current!.style.transform = `translate3d(${dx*.48 + current*6.5}px,${dy*.43 - current*3.5}px,0) scale(1.017)`;
-      veil.current!.style.opacity = String(.16 + .047 * Math.sin(time*.102) + .022 * Math.sin(time*.173 + 1.2));
+      veil.current!.style.opacity = String(.28 + .06 * Math.sin(time*.102) + .022 * Math.sin(time*.173 + 1.2));
       const c = ctx!;
       c.clearRect(0,0,width,height);
       c.drawImage(far,-50+dx*.38,-80+dy*.45,far.width/ratio,far.height/ratio);
@@ -187,10 +192,11 @@ export default function Starfield({ chapter, paused }: { chapter: number; paused
     media.addEventListener('change',restart);
     return () => {
       cancelAnimationFrame(frame); observer.disconnect();
+      filaments?.dispose();
       document.removeEventListener('visibilitychange',restart);
       media.removeEventListener('change',restart);
     };
   }, []);
   useEffect(() => { pauseSky.current(paused); }, [paused]);
-  return <div className="universe" aria-hidden="true"><div className="dust" ref={dust}/><div className="dust dust-veil" ref={veil}/><canvas ref={ref}/></div>;
+  return <div className="universe" aria-hidden="true"><div className="dust" ref={dust}/><div className="dust dust-veil" ref={veil}><canvas ref={gas} style={{ visibility: 'hidden' }}/></div><canvas ref={ref}/></div>;
 }
