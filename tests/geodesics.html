@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Null geodesic checks</title>
+<pre id="results">Running GPU checks…</pre>
+<script type="module">
+import camera from '../src/app/universe/camera.glsl?raw'
+import kernel from '../src/app/universe/geodesic.glsl?raw'
+
+// Independent prediction from the spherical photon shell (R = R' = 0).
+// Project constants of motion into the local observer's orthonormal frame.
+function boundary(a, degrees, r) {
+  const s = Math.sin(degrees*Math.PI/180), c = Math.cos(degrees*Math.PI/180)
+  const f = r / Math.sqrt(1-2/r)
+  if (!a) {
+    const critical = Math.sqrt(27) / Math.sqrt(1-27/f**2)
+    return Array.from({length:128}, (_,i) => [critical*Math.cos(i*Math.PI/64),critical*Math.sin(i*Math.PI/64)])
+  }
+  const sigma = r*r + a*a*s*s, delta = r*r-2*r+a*a
+  const A = (r*r+a*a)**2-a*a*delta*c*c
+  const points = []
+  for (let i=0; i<=512; i++) {
+    const p=1+i*3/512
+    if (p<=1+Math.sqrt(1-a*a)) continue
+    const L=(p*p*(p-3)+a*a*(p+1))/(a*(1-p))
+    const Q=p**3*(4*a*a-p*(p-3)**2)/(a*a*(p-1)**2)
+    const E=Math.sqrt(sigma*delta/A)/(1-2*a*r/A*L)
+    const u=-E*L/(c*Math.sqrt(A/sigma))
+    const v=E*Math.sqrt(Q+s*s*(a*a-L*L/(c*c)))/Math.sqrt(sigma)
+    if (!Number.isFinite(v)) continue
+    const scale=f/Math.sqrt(1-u*u-v*v)
+    points.push([u*scale,v*scale],[u*scale,-v*scale])
+  }
+  return points
+}
+
+const gl = document.createElement('canvas').getContext('webgl2')
+if (!gl?.getExtension('EXT_color_buffer_float')) throw Error('Float readback unavailable')
+const program=gl.createProgram()
+function attach(type,source) {
+  const shader=gl.createShader(type)
+  gl.shaderSource(shader,'#version 300 es\nprecision highp float;\n'+source)
+  gl.compileShader(shader)
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+  gl.attachShader(program,shader)
+}
+attach(gl.VERTEX_SHADER,`layout(location=0) in vec2 point;
+uniform float count;
+out vec2 screen;
+void main(){
+  screen = point;
+  gl_PointSize = 1.;
+  gl_Position=vec4((float(gl_VertexID)+.5)*2./count-1.,0,0,1);
+}`)
+attach(gl.FRAGMENT_SHADER,'#define CHECK_RAYS\n'+camera+'\n'+kernel+`
+in vec2 screen;
+out vec4 result;
+uniform vec4 args;
+uniform int mode;
+void main(){
+  Ray ray=traceRay(screen,args.x,radians(args.y),args.z,args.w*stepSize);
+  if(mode==0) result=vec4(ray.fate,ray.drift,ray.hits.x);
+  else if(mode==1) result=vec4(ray.sky,ray.hits.x);
+  else result=ray.hits;
+}`)
+gl.linkProgram(program)
+if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+gl.bindFramebuffer(gl.FRAMEBUFFER,gl.createFramebuffer())
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,2048,1)
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0)
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+gl.enableVertexAttribArray(0)
+gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
+function trace(points,spin,angle,radius,step=1,mode=0) {
+  const n=points.length
+  gl.viewport(0,0,n,1)
+  gl.uniform1f(gl.getUniformLocation(program,'count'),n)
+  gl.uniform4f(gl.getUniformLocation(program,'args'),spin,angle,radius,step)
+  gl.uniform1i(gl.getUniformLocation(program,'mode'),mode)
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points.flat()),gl.STREAM_DRAW)
+  gl.drawArrays(gl.POINTS,0,n)
+  const out=new Float32Array(n*4)
+  gl.readPixels(0,0,n,1,gl.RGBA,gl.FLOAT,out)
+  if(gl.getError()) throw Error('GPU readback failed')
+  return Array.from({length:n},(_,i)=>out.slice(i*4,i*4+4))
+}
+const report=[]
+for(const [a,e,r] of [[0,12,1e5],[0,67,44],[.95,12,44],[.95,44,44],[.95,78,44]]) {
+  const edge=boundary(a,e,r)
+  let low=edge.map(()=>.98), high=edge.map(()=>1.02)
+  for(let j=0;j<15;j++){
+    const mid=low.map((l,i)=>(l+high[i])/2)
+    const rays=trace(edge.map(([x,y],i)=>[x*mid[i],y*mid[i]]),a,e,r)
+    rays.forEach(([fate],i)=>{if(fate===1)high[i]=mid[i];else low[i]=mid[i]})
+  }
+  const measured=edge.map(([x,y],i)=>Math.hypot(x,y)*(low[i]+high[i])/2)
+  const xs=edge.map(([x],i)=>x*(low[i]+high[i])/2)
+  const err=Math.max(...measured.map((v,i)=>Math.abs(v-Math.hypot(...edge[i]))))
+  report.push({a,e,r,samples:edge.length,maxError:err,minRadius:Math.min(...measured),maxRadius:Math.max(...measured),
+    sampledX:[Math.min(...xs),Math.max(...xs)]})
+}
+// Noncritical escape rays with fixed coordinates, compared at the same camera.
+const sample=Array.from({length:256},(_,i)=>[Math.cos(i*.41)*(8+i%15),Math.sin(i*.41)*(8+i%15)])
+const convergence=[]
+const ref=trace(sample,.95,12,44,.25,1)
+for(const step of [4,2,1,.5]){
+  const data=trace(sample,.95,12,44,step)
+  const paths=trace(sample,.95,12,44,step,1)
+  const diff=paths.map(([x,y,z],i)=>Math.hypot(x-ref[i][0],y-ref[i][1],z-ref[i][2]))
+  convergence.push({stepScale:step,maxRadial:Math.max(...data.map(v=>v[1])),maxPolar:Math.max(...data.map(v=>v[2])),
+    rmsSky:Math.sqrt(diff.reduce((v,d)=>v+d*d,0)/diff.length)})
+}
+const hits=trace(boundary(.95,12,44).map(([x,y])=>[x*1.02,y*1.02]),.95,12,44,1,2)
+const multiple=hits.filter(v=>v[0]>0&&v[2]>0).length
+const pass=report.every(t=>t.samples>100&&t.maxError<.001)&&convergence[2].maxRadial<.0001
+  &&convergence[2].maxPolar<.0001&&convergence[2].rmsSky<convergence[1].rmsSky&&multiple>0
+document.querySelector('pre').textContent=JSON.stringify({pass,report,convergence,multiple},null,2)
+</script>
+</html>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Starfield from '../components/Starfield';
+import Universe from '../universe/Universe';
 import './atlas.css';
 import WorkSection from '../components/WorkSection';
 
@@ -8,7 +8,7 @@ const chapters = ['Home', 'Work', 'Contact'];
 export default function Home() {
   const main = useRef<HTMLElement>(null);
   const [chapter, setChapter] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const sections = [...main.current!.querySelectorAll('section')];
@@ -40,7 +40,6 @@ export default function Home() {
   }, []);
 
   return <div className="night">
-    <Starfield chapter={chapter} paused={paused}/>
     <a className="skip-night" href="#story">Skip to content</a>
     <header><nav aria-label="Main navigation">{chapters.map((name, i) =>
       <a key={name} href={'#' + name.toLowerCase()} aria-current={chapter === i ? 'location' : undefined}>{name}</a>
@@ -52,7 +51,7 @@ export default function Home() {
         <p>Hey, I'm Vinny! I'm a data analyst at Triumph Financial, where I build AI-powered analytics workflows and help teams use them across payments, marketing, and sales.</p>
         <p>My work spans business intelligence, applied machine learning, and helping analysts adopt AI in their day-to-day work. Before Triumph, I worked in marketing analytics at Marcus Thomas and started my career in audit at Grant Thornton.</p>
       </section>
-      <WorkSection/>
+      <WorkSection onExpansionChange={setExpanded}/>
       <section id="contact">
         <h2>Get In Touch</h2>
         <p>Talk to me about anything!</p>
@@ -64,6 +63,6 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <button className="sky-control" type="button" aria-pressed={paused} aria-label="Pause sky motion" onClick={() => setPaused(!paused)}>{paused ? 'Resume sky' : 'Pause sky'}</button>
+    <Universe chapter={chapter} expanded={expanded}/>
   </div>;
 }

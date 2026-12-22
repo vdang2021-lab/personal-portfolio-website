@@ -19,12 +19,13 @@ const brands = [
   ['IRWIN', irwin], ["Jeff Ruby's", jeff], ['LENOX', lenox], ['Gold Star Chili', gold],
 ];
 
-export default function WorkSection() {
+export default function WorkSection({ onExpansionChange }: { onExpansionChange: (open: boolean) => void }) {
   const [selected, setSelected] = useState<Company | null>(null);
   const strip = useRef<HTMLUListElement>(null);
   useLayoutEffect(() => {
+    onExpansionChange(selected !== null);
     if (selected === 'marcus') strip.current?.scrollTo({left: 0, behavior: 'instant'});
-  }, [selected]);
+  }, [selected, onExpansionChange]);
 
   function trigger(id: Company) {
     return <button type="button" className="company-name" aria-expanded={selected === id}
